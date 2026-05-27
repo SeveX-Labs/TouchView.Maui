@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup>
+    <MicrosoftExtensionsVersion>10.0.8</MicrosoftExtensionsVersion>
+  </PropertyGroup>
+</Project>

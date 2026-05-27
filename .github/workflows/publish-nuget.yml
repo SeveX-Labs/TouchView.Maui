@@ -1,0 +1,33 @@
+name: Publish NuGet
+
+on:
+  push:
+    tags:
+      - v*.*.*
+
+jobs:
+  publish:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Install .NET MAUI workload
+        run: dotnet workload install maui
+
+      - name: Restore
+        run: dotnet restore TouchView.Maui.sln
+
+      - name: Pack
+        run: dotnet pack TouchView.Maui/TouchView.Maui.csproj -c Release -o artifacts
+
+      - name: Push
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

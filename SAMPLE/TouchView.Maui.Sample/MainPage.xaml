@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TouchView.Maui.Sample.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:touch="clr-namespace:TouchView.Maui;assembly=TouchView.Maui"
+    Title="TouchView">
+    <Grid Padding="16" RowDefinitions="Auto,Auto,*" RowSpacing="12">
+        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="6">
+            <Label
+                x:Name="CoordinatesLabel"
+                FontAttributes="Bold"
+                FontSize="18"
+                Text="X: 0.0, Y: 0.0" />
+            <Label
+                x:Name="LastEventLabel"
+                Grid.Row="1"
+                Text="Last event: none" />
+            <HorizontalStackLayout
+                Grid.Column="1"
+                Grid.RowSpan="2"
+                Spacing="8"
+                VerticalOptions="Center">
+                <Label Text="Consume" VerticalOptions="Center" />
+                <Switch x:Name="ConsumeSwitch" Toggled="OnConsumeSwitchToggled" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <touch:TouchView
+            x:Name="TouchSurface"
+            Grid.Row="1"
+            BackgroundColor="#E8F2FF"
+            Down="OnTouchDown"
+            HeightRequest="320"
+            Panned="OnTouchPanned"
+            Panning="OnTouchPanning"
+            Up="OnTouchUp">
+            <Border
+                AbsoluteLayout.LayoutBounds="0,0,1,1"
+                AbsoluteLayout.LayoutFlags="All"
+                BackgroundColor="#E8F2FF"
+                Stroke="#2563EB"
+                StrokeThickness="1" />
+            <Button
+                x:Name="InnerButton"
+                AbsoluteLayout.LayoutBounds="0.5,0.5,180,48"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                Clicked="OnInnerButtonClicked"
+                Text="Inner Button" />
+        </touch:TouchView>
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding LogItems}">
+            <CollectionView.EmptyView>
+                <Label Text="No touch events yet." />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Label Padding="0,4" Text="{Binding .}" />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

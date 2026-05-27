@@ -1,0 +1,35 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TouchView.Maui", "TouchView.Maui\TouchView.Maui.csproj", "{C7360C5F-81E9-447C-BE23-2F811EC23A18}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TouchView.Maui.Sample", "SAMPLE\TouchView.Maui.Sample\TouchView.Maui.Sample.csproj", "{6CD06268-29B2-4965-B596-A1D2D8DBFB07}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SAMPLE", "SAMPLE", "{BF0E523F-9857-4454-982B-A0A769514005}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C7360C5F-81E9-447C-BE23-2F811EC23A18}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7360C5F-81E9-447C-BE23-2F811EC23A18}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C7360C5F-81E9-447C-BE23-2F811EC23A18}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C7360C5F-81E9-447C-BE23-2F811EC23A18}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6CD06268-29B2-4965-B596-A1D2D8DBFB07}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6CD06268-29B2-4965-B596-A1D2D8DBFB07}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6CD06268-29B2-4965-B596-A1D2D8DBFB07}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6CD06268-29B2-4965-B596-A1D2D8DBFB07}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F481AC12-7A96-49CE-92C4-F18137F83755}
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{6CD06268-29B2-4965-B596-A1D2D8DBFB07} = {BF0E523F-9857-4454-982B-A0A769514005}
+	EndGlobalSection
+EndGlobal
