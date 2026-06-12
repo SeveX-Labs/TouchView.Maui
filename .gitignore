@@ -12,3 +12,5 @@ packages/
 *.suo
 *.tmp
 TestResults/
+Directory.Build.local.props
+Directory.Build.local.props.disabled

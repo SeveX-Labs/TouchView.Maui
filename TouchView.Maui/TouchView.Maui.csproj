@@ -1,15 +1,23 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net10.0-android;net10.0-ios</TargetFrameworks>
+    <_IosTargetFramework Condition="'$(UseAsProjectReference)' == 'true' and '$(OverrideIosSpecificVersion)' != ''">net10.0-ios$(OverrideIosSpecificVersion)</_IosTargetFramework>
+		<_IosTargetFramework Condition="'$(_IosTargetFramework)' == ''">net10.0-ios</_IosTargetFramework>
+
+		<_AndroidTargetFramework Condition="'$(UseAsProjectReference)' == 'true' and '$(OverrideAndroidSpecificVersion)' != ''">net10.0-android$(OverrideAndroidSpecificVersion)</_AndroidTargetFramework>
+		<_AndroidTargetFramework Condition="'$(UseAsProjectReference)' == 'true' and '$(OverrideAndroidSpecificVersion)' == ''">net10.0-android36.0</_AndroidTargetFramework>
+		<_AndroidTargetFramework Condition="'$(_AndroidTargetFramework)' == ''">net10.0-android</_AndroidTargetFramework>
+
+		<TargetFrameworks>$(_IosTargetFramework);$(_AndroidTargetFramework)</TargetFrameworks>
+    
     <UseMaui>true</UseMaui>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <PackageId>TouchView.Maui</PackageId>
     <AssemblyName>TouchView.Maui</AssemblyName>
     <RootNamespace>TouchView.Maui</RootNamespace>
-    <Version>1.0.0</Version>
-    <PackageVersion>1.0.0</PackageVersion>
+    <Version>1.0.1</Version>
+    <PackageVersion>1.0.1</PackageVersion>
     <Title>TouchView.Maui</Title>
     <Authors>Alessandro Severa</Authors>
     <Company>SeveX Labs</Company>
